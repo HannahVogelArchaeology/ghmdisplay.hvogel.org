@@ -217,8 +217,10 @@ test.describe('Outcome 3C: Curation, Accessibility Page, 404 & Repository Govern
       await expect(footer.locator('a[href="https://www.linkedin.com/in/hannah-vogel-216039149/"]')).toHaveCount(1);
       await expect(footer.locator('a[href="https://www.instagram.com/hannah_the_archaeologist/"]')).toHaveCount(1);
 
-      // Analytics script + custom events attribute
-      await expect(page.locator('script[src="https://nocookieanalytics.com/latest.js"]')).toHaveCount(1);
+      // Production analytics loader (gated to production host so local/CI previews never 404) + custom events attribute
+      const htmlContent = await page.content();
+      expect(htmlContent).toContain('https://nocookieanalytics.com/latest.js');
+      expect(htmlContent).toContain('ghmdisplay.hvogel.org');
       await expect(page.locator('html')).toHaveAttribute('data-analytics-custom-events', 'true');
 
       // Zero square brackets or scar tissue in rendered <main> and <footer>

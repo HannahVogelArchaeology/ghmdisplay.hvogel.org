@@ -77,6 +77,15 @@
   <script type="module" src="{{ '/assets/js/shelf.js' | relative_url }}"></script>
   {%- endif -%}
   {%- if jekyll.environment == 'production' and site.analytics.enabled -%}
-  <script async defer src="https://nocookieanalytics.com/latest.js"></script>
+  {%- assign analytics_host = site.url | remove: 'https://' | remove: 'http://' | split: '/' | first -%}
+  <script>
+    if (location.hostname === {{ analytics_host | jsonify }}) {
+      var nca = document.createElement('script');
+      nca.async = true;
+      nca.defer = true;
+      nca.src = 'https://nocookieanalytics.com/latest.js';
+      document.head.appendChild(nca);
+    }
+  </script>
   {%- endif -%}
 </head>
