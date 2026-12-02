@@ -15,5 +15,5 @@ image:
   path: /assets/images/og/top.jpg
   width: 1200
   height: 630
-  alt: "Top shelf of the Disability Heritage display case showing a Greek-style ceramic pelike."
+  alt: "Top shelf of the Disability Heritage display case showing a Greco-Roman ceramic pelike."
 ---

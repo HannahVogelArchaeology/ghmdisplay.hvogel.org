@@ -72,7 +72,7 @@ next_label: Home
       <li>An interactive museum iPad touchscreen kiosk and QR codes providing access to this website, including the Auslan introduction video, high-resolution photographs, and audio-visual descriptions.</li>
     </ul>
 
-    <p>If you encounter an accessibility barrier on this website, please report it via the <a href="https://github.com/{{ site.repository }}/issues">GitHub issue tracker</a> or contact the Gale History Museum so we can investigate and address it promptly.</p>
+    <p>If you encounter an accessibility issue on this website, please report it via the <a href="https://github.com/{{ site.repository }}/issues">GitHub issue tracker</a> or contact <a href="mailto:hannah.vogel@mq.edu.au">Hannah Vogel</a> so we can investigate and address it promptly.</p>
   </section>
 
 </div>

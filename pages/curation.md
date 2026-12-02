@@ -61,7 +61,7 @@ next_label: Accessibility
 
   <section class="curation__section" aria-labelledby="team-heading">
     <h2 id="team-heading">Website Development Team</h2>
-    <p>This exhibition website was synthesised from two Macquarie University student capstone prototypes developed by Group 33 and Group 34.</p>
+    <p>This exhibition website was synthesised from two Macquarie University COMP3850 PACE student prototypes developed by Group 33 and Group 34.</p>
     <div class="curation__teams">
       <div class="curation__team-group">
         <h3 id="team-group33">Group 33</h3>

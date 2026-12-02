@@ -5,11 +5,27 @@ seo_title: "Disability Heritage Museum Exhibition"
 description: "Museum exhibition Disability Heritage: Archaeology with Difference, curated by Hannah Vogel"
 nav_title: Home
 permalink: /
-display_image:
-  url: "assets/images/display/Exhibition_overall.jpeg"
-  alt: "A photograph of the Disability Heritage: Archaeology with Difference display. There is a tall glass cabinet with three shelves and a panel to the left. The panel features the overview text, an iPad with this website, a QR code to this website and several tactile models of the objects in the glass case."
-  altText: "A photograph of the Disability Heritage: Archaeology with Difference display. There is a tall glass cabinet with three shelves and a panel to the left. The panel features the overview text, an iPad with this website, a QR code to this website and several tactile models of the objects in the glass case."
-  caption: 'Photograph of the display and panel for the exhibition "Disability Heritage: Archaeology with Difference" © Gale History Museum & Hannah Vogel 2026'
+display_images:
+  - url: "assets/images/display/20261201_122936.jpg"
+    label: "Display and panel"
+    alt: "A photograph of the Disability Heritage: Archaeology with Difference display. There is a tall glass cabinet with three shelves and a panel to the left. The panel features the overview text, an iPad with this website, a QR code to this website and several tactile models of the objects in the glass case and a braille and large print guide booklet."
+    caption: 'Photograph of the display and panel for the exhibition "Disability Heritage: Archaeology with Difference" © Gale History Museum & Hannah Vogel 2026'
+  - url: "assets/images/display/035A6973.jpg"
+    label: "Display case"
+    alt: "A tall glass cabinet with three shelves. The top shelf has a Greco-Roman vase. The second shelf has seven human figurines and amulets in different shapes and sizes. The bottom shelf has three feeding vessels."
+    caption: "Photograph of the objects in the display case © Gale History Museum"
+  - url: "assets/images/display/035A7043.jpg"
+    label: "Exhibition panel"
+    alt: "A white panel with black text which is the museum exhibition overview, a QR code to this website, an iPad with this website open, and several tactile models of the objects in the glass case and a braille and large print guide booklet."
+    caption: 'Photograph of the panel for the exhibition "Disability Heritage: Archaeology with Difference" © Gale History Museum & Hannah Vogel 2026'
+  - url: "assets/images/display/035A7055.jpg"
+    label: "3D tactile models"
+    alt: "Close up of tactile 3D printed models of objects including a kneeling figure, a Roman deity figurine and an enlarged print of an amulet of an Egyptian deity who is presented with dwarfism. The shelf has a 3D print of a spouted vessel and a seated statue. A braille book is also on the shelf next to the objects with the title of the exhibition."
+    caption: 'Close up of the 3D models and tactile features of the Disability Heritage: Archaeology with Difference display. © Gale History Museum & Hannah Vogel 2026'
+  - url: "assets/images/display/035A7064.jpg"
+    label: "Tactile vase print"
+    alt: "A side view angle of a square tactile print of a vase. The image of the vase has raised edges to allow the scene of two men, one using a staff or cane, and the outer shape of the vase to be felt."
+    caption: 'Side view, close up of the tactile fabrication of a vase scene made by Vision Australia © Gale History Museum & Hannah Vogel 2026'
 video:
   src: "assets/video/introduction.mp4"
   poster: "assets/video/introduction-poster.jpg"

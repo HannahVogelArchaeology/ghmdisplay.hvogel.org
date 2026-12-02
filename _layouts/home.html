@@ -32,24 +32,51 @@ layout: default
         </div>
       </div>
 
-      {%- assign photo = page.display_image -%}
+      {%- assign hero_photos = page.display_images -%}
+      {%- assign photo = hero_photos | first -%}
       {%- if photo and photo.url -%}
-      <figure class="home-hero__figure" data-gallery data-gallery-title="{{ page.title | escape }}">
-        <div class="home-hero__media photo-stage">
-          {% include responsive-image.html src="assets/images/display/Exhibition_overall.jpeg" alt=page.display_image.alt class="home-hero__image" sizes="(max-width: 900px) 100vw, 52vw" eager=true priority=true full=true %}
+      <div class="home-hero__gallery" data-gallery data-gallery-title="{{ page.title | escape }}">
+        <figure class="home-hero__figure">
+          <div class="home-hero__media photo-stage">
+            {% include responsive-image.html src=photo.url alt=photo.alt class="home-hero__image" sizes="(max-width: 900px) 100vw, 52vw" eager=true priority=true full=true %}
+            <button type="button"
+                    class="photo-expand-btn"
+                    data-gallery-enlarge
+                    aria-haspopup="dialog"
+                    aria-controls="photo-dialog"
+                    aria-label="Enlarge photograph of the exhibition display"
+                    data-kg-keys="Tab > Enter/Space"
+                    data-kg-label="Enlarge display photo">
+              {%- include icon.html name="maximize-2" class="icon" size=18 -%}
+            </button>
+          </div>
+          {%- if hero_photos.size > 1 -%}
+          <p class="shelf-gallery__status" role="status" aria-live="polite" data-gallery-status>View 1 of {{ hero_photos.size }}: {{ photo.label | escape }}</p>
+          {%- endif -%}
+          <figcaption class="home-hero__caption" data-gallery-caption>{{ photo.caption | escape }}</figcaption>
+        </figure>
+        {%- if hero_photos.size > 1 -%}
+        <div class="shelf-gallery__thumbs home-hero__thumbs"
+             role="group"
+             aria-label="Exhibition display photo views"
+             data-kg-keys="Tab > Enter/Space"
+             data-kg-label="Switch display photo view">
+          {%- for img in hero_photos -%}
           <button type="button"
-                  class="photo-expand-btn"
-                  data-gallery-enlarge
-                  aria-haspopup="dialog"
-                  aria-controls="photo-dialog"
-                  aria-label="Enlarge photograph of the exhibition display"
-                  data-kg-keys="Tab > Enter/Space"
-                  data-kg-label="Enlarge display photo">
-            {%- include icon.html name="maximize-2" class="icon" size=18 -%}
+                  class="shelf-thumb{% if forloop.first %} is-active{% endif %}"
+                  data-gallery-thumb
+                  data-index="{{ forloop.index0 }}"
+                  data-caption="{{ img.caption | escape }}"
+                  data-label="{{ img.label | escape }}"
+                  data-full="{{ img.url | relative_url | replace: ' ', '%20' }}"
+                  aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+            {% include responsive-image.html src=img.url alt=img.alt class="shelf-thumb__img" sizes="160px" full=true %}
+            <span class="shelf-thumb__label">{{ img.label | escape }}</span>
           </button>
+          {%- endfor -%}
         </div>
-        <figcaption class="home-hero__caption" data-gallery-caption>{{ photo.caption | escape }}</figcaption>
-      </figure>
+        {%- endif -%}
+      </div>
       {%- endif -%}
     </div>
   </section>
