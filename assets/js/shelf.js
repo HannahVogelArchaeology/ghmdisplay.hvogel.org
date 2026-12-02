@@ -111,7 +111,7 @@ if (modelDialog) {
 
       if (!modelDialog.open) {
         modelDialog.showModal();
-        window.ghmTrack?.('media_3d_open', btn.dataset.modelTitle || '3d_model');
+        window.ghmTrack?.('media_3d_open', title || '3d_model');
       }
       closeBtn?.focus();
     });

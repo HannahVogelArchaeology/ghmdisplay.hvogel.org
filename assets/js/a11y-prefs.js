@@ -22,14 +22,25 @@ function isKioskActive() {
   }
 }
 
+function slugEventPart(value) {
+  return String(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 48);
+}
+
 // Ethics-gated custom event tracker: strict no-op unless explicitly enabled via
 // _config.yml analytics.custom_events: true, non-kiosk session, and nca_event loaded.
+// NoCookieAnalytics sums numeric event_value, so fold discrete values into event_name and send 1.
 export function ghmTrack(eventName, value) {
   if (document.documentElement.dataset.analyticsCustomEvents !== 'true') return;
   if (isKioskActive()) return;
   if (typeof window.nca_event !== 'function') return;
+  const suffix = value != null && value !== '' ? slugEventPart(value) : '';
+  const name = suffix ? `${eventName}_${suffix}` : eventName;
   try {
-    window.nca_event(eventName, value != null ? String(value) : undefined);
+    window.nca_event(name, 1);
   } catch {}
 }
 

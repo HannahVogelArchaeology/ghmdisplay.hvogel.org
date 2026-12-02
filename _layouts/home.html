@@ -50,28 +50,54 @@ layout: default
               {%- include icon.html name="maximize-2" class="icon" size=18 -%}
             </button>
           </div>
+
           {%- if hero_photos.size > 1 -%}
-          <p class="shelf-gallery__status" role="status" aria-live="polite" data-gallery-status>View 1 of {{ hero_photos.size }}: {{ photo.label | escape }}</p>
+          <div class="artifact-gallery__controls" role="group" aria-label="Photograph controls for exhibition display">
+            <button type="button"
+                    class="btn artifact-gallery__nav"
+                    data-gallery-prev
+                    aria-label="Previous exhibition display photograph"
+                    data-kg-keys="Tab > Enter/Space"
+                    data-kg-label="Previous photo">
+              {%- include icon.html name="chevron-left" class="icon" size=18 -%}
+              <span>Previous</span>
+            </button>
+
+            <p class="artifact-gallery__status" role="status" aria-live="polite" data-gallery-status>View 1 of {{ hero_photos.size }}: {{ photo.label | escape }}</p>
+
+            <button type="button"
+                    class="btn artifact-gallery__nav"
+                    data-gallery-next
+                    aria-label="Next exhibition display photograph"
+                    data-kg-keys="Tab > Enter/Space"
+                    data-kg-label="Next photo">
+              <span>Next</span>
+              {%- include icon.html name="chevron-right" class="icon" size=18 -%}
+            </button>
+          </div>
           {%- endif -%}
-          <figcaption class="home-hero__caption" data-gallery-caption>{{ photo.caption | escape }}</figcaption>
+
+          <figcaption class="artifact-gallery__caption" data-gallery-caption>{{ photo.caption | escape }}</figcaption>
         </figure>
+
         {%- if hero_photos.size > 1 -%}
-        <div class="shelf-gallery__thumbs home-hero__thumbs"
+        <div class="artifact-gallery__thumbs"
              role="group"
-             aria-label="Exhibition display photo views"
+             aria-label="Exhibition display photo thumbnails"
              data-kg-keys="Tab > Enter/Space"
-             data-kg-label="Switch display photo view">
+             data-kg-label="Select display photo view">
           {%- for img in hero_photos -%}
           <button type="button"
-                  class="shelf-thumb{% if forloop.first %} is-active{% endif %}"
+                  class="artifact-thumb{% if forloop.first %} is-active{% endif %}"
                   data-gallery-thumb
                   data-index="{{ forloop.index0 }}"
                   data-caption="{{ img.caption | escape }}"
                   data-label="{{ img.label | escape }}"
                   data-full="{{ img.url | relative_url | replace: ' ', '%20' }}"
+                  title="{{ img.label | escape }}"
+                  aria-label="View {{ forloop.index }} of {{ hero_photos.size }}: {{ img.label | escape }}"
                   aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-            {% include responsive-image.html src=img.url alt=img.alt class="shelf-thumb__img" sizes="160px" full=true %}
-            <span class="shelf-thumb__label">{{ img.label | escape }}</span>
+            {% include responsive-image.html src=img.url alt=img.alt class="artifact-thumb__img" sizes="96px" full=true %}
           </button>
           {%- endfor -%}
         </div>

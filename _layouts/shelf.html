@@ -35,28 +35,51 @@ layout: default
           </button>
         </div>
         {%- if shelf_data.images.size > 1 -%}
-        <p class="shelf-gallery__status" role="status" aria-live="polite" data-gallery-status>View 1 of {{ shelf_data.images.size }}: {{ primary_img.label | escape }}</p>
+        <div class="artifact-gallery__controls" role="group" aria-label="Photograph controls for {{ shelf_data.title | escape }}">
+          <button type="button"
+                  class="btn artifact-gallery__nav"
+                  data-gallery-prev
+                  aria-label="Previous {{ shelf_data.title | escape }} photograph"
+                  data-kg-keys="Tab > Enter/Space"
+                  data-kg-label="Previous photo">
+            {%- include icon.html name="chevron-left" class="icon" size=18 -%}
+            <span>Previous</span>
+          </button>
+
+          <p class="artifact-gallery__status" role="status" aria-live="polite" data-gallery-status>View 1 of {{ shelf_data.images.size }}: {{ primary_img.label | escape }}</p>
+
+          <button type="button"
+                  class="btn artifact-gallery__nav"
+                  data-gallery-next
+                  aria-label="Next {{ shelf_data.title | escape }} photograph"
+                  data-kg-keys="Tab > Enter/Space"
+                  data-kg-label="Next photo">
+            <span>Next</span>
+            {%- include icon.html name="chevron-right" class="icon" size=18 -%}
+          </button>
+        </div>
         {%- endif -%}
-        <figcaption class="shelf-gallery__caption" data-gallery-caption>{{ primary_img.caption | escape }}</figcaption>
+        <figcaption class="artifact-gallery__caption" data-gallery-caption>{{ primary_img.caption | escape }}</figcaption>
       </figure>
 
       {%- if shelf_data.images.size > 1 -%}
-      <div class="shelf-gallery__thumbs"
+      <div class="artifact-gallery__thumbs"
            role="group"
-           aria-label="{{ shelf_data.title | escape }} photo views"
+           aria-label="{{ shelf_data.title | escape }} photo thumbnails"
            data-kg-keys="Tab > Enter/Space"
-           data-kg-label="Switch shelf photo view">
+           data-kg-label="Select shelf photo view">
         {%- for img in shelf_data.images -%}
         <button type="button"
-                class="shelf-thumb{% if forloop.first %} is-active{% endif %}"
+                class="artifact-thumb{% if forloop.first %} is-active{% endif %}"
                 data-gallery-thumb
                 data-index="{{ forloop.index0 }}"
                 data-caption="{{ img.caption | escape }}"
                 data-label="{{ img.label | escape }}"
                 data-full="{{ img.url | relative_url | replace: ' ', '%20' }}"
+                title="{{ img.label | escape }}"
+                aria-label="View {{ forloop.index }} of {{ shelf_data.images.size }}: {{ img.label | escape }}"
                 aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-          {% include responsive-image.html src=img.url alt=img.altText class="shelf-thumb__img" sizes="160px" full=true %}
-          <span class="shelf-thumb__label">{{ img.label | escape }}</span>
+          {% include responsive-image.html src=img.url alt=img.altText class="artifact-thumb__img" sizes="96px" full=true %}
         </button>
         {%- endfor -%}
       </div>

@@ -228,10 +228,12 @@ test.describe('Global Chrome, AAA Accessibility Panel, Search & Assistive Device
       }
       return calls;
     });
-    expect(trackCalls).toEqual([['a11y_theme', 'dark']]);
+    expect(trackCalls).toEqual([['a11y_theme_dark', 1]]);
 
-    // Production analytics script tag present
-    await expect(page.locator('script[src="https://nocookieanalytics.com/latest.js"]')).toHaveCount(1);
+    // Production analytics loader present (gated to production host so local/CI previews never 404)
+    const htmlContent = await page.content();
+    expect(htmlContent).toContain('https://nocookieanalytics.com/latest.js');
+    expect(htmlContent).toContain('ghmdisplay.hvogel.org');
 
     // CSS includes forced-colors: active media rule
     const hasForcedColors = await page.evaluate(async () => {
